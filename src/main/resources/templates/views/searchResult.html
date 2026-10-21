@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Result</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 500px;
+            text-align: center;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        tr:first-child {
+            background: #6c63ff;
+            color: white;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #6c63ff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5146d8;
+            transform: scale(1.05);
+        }
+
+        .error {
+            color: red;
+            font-size: 20px;
+        }
+        .delete-btn {
+            display: inline-block;
+            margin: 0;
+        }
+
+        .delete-btn button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #ff4d4d;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .delete-btn button:hover {
+            background: #d60000;
+            transform: scale(1.05);
+        }
+
+        .delete-btn button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div th:if="${user!=null}">
+        <p>ID: <span th:text="${user.id}"></span></p>
+        <p>Name: <span th:text="${user.name}"></span></p>
+        <p>Surname: <span th:text="${user.surname}"></span></p>
+    </div>
+
+    <table border="1px" th:if="${users!=null and !users.isEmpty()}">
+        <tr>
+            <td>ID</td>
+            <td>Name</td>
+            <td>Surname</td>
+            <td>Age</td>
+            <td>Img</td>
+            <td>Delete</td>
+
+        </tr>
+        <tr th:each="user:${users}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.surname}"></td>
+            <td th:text="${user.age}"></td>
+           <td>
+               <img th:src="@{/images/{img}(img=${user.img})}" alt="nkar chka" width="50px" height="50px">
+           </td>
+            <td>
+                <form class="delete-btn"  th:action="@{/{id}/searchdel(id=${user.id})}" method="post">
+                    <button type="submit">Delete</button>
+
+                    <input type="hidden" name="name" th:value="${user.name}"/>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <div th:if="${user==null and ( users==null or users.isEmpty() )}">
+        <p style="color: red; font-size: 20px; margin:0; text-align: center">
+            Aydpisi ogtater goyutyun chuni
+        </p>
+
+        <form action="/search">
+            <button type="submit">Back</button>
+        </form>
+        <p></p>
+    </div>
+
+</div>
+
+</body>
+</html>
